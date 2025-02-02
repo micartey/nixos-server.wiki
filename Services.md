@@ -1,6 +1,4 @@
-# Services
-
-## Java Applications
+# Java Applications
 
 The following example demonstrates how to configure a Java application as a service on nixos-server.
 This is useful for running Java applications as system services, such as web servers, without needing to manually manage the process.
