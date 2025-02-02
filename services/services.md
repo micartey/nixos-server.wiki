@@ -1,3 +1,5 @@
+# Services
+
 ## Java Applications
 
 The following example demonstrates how to configure a Java application as a service on nixos-server.
