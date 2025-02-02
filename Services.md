@@ -4,7 +4,7 @@ The following example demonstrates how to configure a Java application as a serv
 This is useful for running Java applications as system services, such as web servers, without needing to manually manage the process.
 
 ```nix
-{ config, pkgs, ... }:
+{ ... }:
 
 {
   imports = [
@@ -15,24 +15,24 @@ This is useful for running Java applications as system services, such as web ser
   # Enable and configure the Java Application.
   services.javaApplication = {
     enable = true;
-    jarPath = "/opt/myapp/myapp.jar";       # Change to the actual location of your JAR.
-    user = "some-app";                      # Customize if desired.
-    workingDirectory = "/var/lib/someapp";  # Adjust as needed.
-    port = 8080;                            # Port to be allowed in the firewall.
-    # Optionally override the default Java package if you wish:
+    serviceName = "my-custom-service";         # Service name (for jornalctl -u)
+    jarPath = "/etc/opt/hello/helloworld.jar"; # Path to the JAR file - Must be absolute and identical to below
+    user = "helloworlduser";                   # User name that runs the service
+    workingDirectory = "/var/lib/helloworld";  # Working Directory
+
+    # Optionally:
+    # port = 8080;                             #Port to be allowed in the firewall.
     # javaPackage = pkgs.openjdk17;
   };
 
-  # (Optional) If your JAR file isn’t already at the desired location,
-  # you can usse home-manager to copy it to a desired location.
-  home.file = {
-    app = {
-      # Adjust accordingly to point to the correct file of this repository
-      source = ../dots/some.jar;
-      target = "/opt/myapp/myapp.jar";
-    };
-  };
+  environment.etc."opt/hello/helloworld.jar".source = ../dots/HelloWorld.jar;
 }
 ```
 
-As this example uses home manager to copy the jar file to the desired location, you need to create this file in `home` and add an inport in `home/default.nix`
+## Setup
+
+The service needs to be registered in `/hosts/default.nix`.
+This particular example has the following 2 assumptions:
+
+1. There is a JAR file named `HelloWorld.jar` directly under the `dots` directory.
+2. The service definition is located directly in `hosts` directory.
