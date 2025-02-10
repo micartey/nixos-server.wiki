@@ -12,20 +12,33 @@ This is useful for running Java applications as system services, such as web ser
     ../services/java-application.nix
   ];
 
-  # Enable and configure the Java Application.
   services.javaApplication = {
     enable = true;
-    serviceName = "my-custom-service";         # Service name (for jornalctl -u)
-    jarPath = "/etc/opt/hello/helloworld.jar"; # Path to the JAR file - Must be absolute and identical to below
-    user = "helloworlduser";                   # User name that runs the service
-    workingDirectory = "/var/lib/helloworld";  # Working Directory
+    services = [
+      {
+        serviceName = "my-custom-service";
+        jarPath = "/etc/opt/hello/helloworld.jar";
+        user = "helloworlduser";
+        workingDirectory = "/var/lib/helloworld";
 
-    # Optionally:
-    # port = 8080;                             #Port to be allowed in the firewall.
-    # javaPackage = pkgs.openjdk17;
+        # Optionally:
+        # port = 8080;                             #Port to be allowed in the firewall.
+        # javaPackage = pkgs.openjdk17;
+        # enable = true; (default true)
+      }
+      {
+        serviceName = "another-service";
+        jarPath = "/etc/opt/another/another.jar";
+        user = "anotheruser";
+        workingDirectory = "/var/lib/another";
+        port = 9090;
+        javaPackage = pkgs.openjdk11;
+      }
+    ];
   };
 
   environment.etc."opt/hello/helloworld.jar".source = ../dots/HelloWorld.jar;
+  environment.etc."opt/another/another.jar".source = ../dots/Another.jar;
 }
 ```
 
