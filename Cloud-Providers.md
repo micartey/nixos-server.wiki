@@ -1,5 +1,10 @@
 # Prepaid-Host Setup
 
+> [!NOTE]
+> This guide is the prepaid-host cloud provider.
+> It uses the `nixos-full` iso file to install the system.
+> As an example, the ip will be `80.75.218.8` and the interface will be `ens18`.
+
 ## Setup
 
 1. Mount the `nixos-full` iso file and Restart the VM.
@@ -97,5 +102,9 @@ In case of `nixos-server`, you need to replace the hardware configuration.
 Afterward, you can build the system with the following command:
 
 ```bash
+# Use system specific hardware configuration
+sudo cp /etc/nixos/hardware-configuration.nix ./hosts/sirius/hardware-configuration.nix
+
+# Build the system
 sudo nixos-rebuild switch --flake ~/nixos#sirius
 ```
